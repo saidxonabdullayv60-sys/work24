@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX RALLY & TUNING — Professional Avtomobil Tyuning Markazi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Orbitron (Sportiv sarlavhalar) va Inter (Matnlar uchun) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        racing: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        carbon: '#090A0F',
+                        asphalt: '#11131C',
+                        steel: '#1B1E2B',
+                        crimson: '#FF2A4B',
+                        amberGlow: '#FFB800',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Maxsus qora karbon va poyga effektlari */
+        body {
+            background-color: #090A0F;
+            color: #F3F4F6;
+            overflow-x: hidden;
+        }
+
+        /* Karbon to'r fon */
+        .carbon-bg {
+            background-color: #090A0F;
+            background-image: 
+                radial-gradient(rgba(255, 42, 75, 0.08) 1px, transparent 1px),
+                radial-gradient(rgba(255, 184, 0, 0.05) 1px, #090A0F 1px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        /* Neon va shisha effekti */
+        .glass-card {
+            background: linear-gradient(145deg, rgba(23, 26, 38, 0.85), rgba(13, 15, 23, 0.92));
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(255, 42, 75, 0.45);
+            box-shadow: 0 0 25px rgba(255, 42, 75, 0.15);
+        }
+
+        /* Qizil neon tugma */
+        .btn-crimson {
+            background: linear-gradient(135deg, #FF2A4B 0%, #D91432 100%);
+            box-shadow: 0 4px 20px rgba(255, 42, 75, 0.4);
+            transition: all 0.25s ease;
+        }
+
+        .btn-crimson:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(255, 42, 75, 0.65);
+        }
+
+        /* Tezlik chiziqlari animatsiyasi */
+        @keyframes speedPulse {
+            0%, 100% { opacity: 0.35; transform: scaleX(1); }
+            50% { opacity: 0.85; transform: scaleX(1.04); }
+        }
+
+        .speed-line {
+            animation: speedPulse 3s infinite ease-in-out;
+        }
+
+        /* Taxometr strelkasi animatsiyasi */
+        .gauge-needle {
+            transform-origin: 120px 120px;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+<body class="carbon-bg antialiased selection:bg-crimson selection:text-white">
+
+    <!-- Navigatsiya Paneli -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-carbon/85 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logotip -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-crimson to-amberGlow flex items-center justify-center shadow-lg shadow-crimson/30 group-hover:rotate-6 transition-transform">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-racing font-black text-xl tracking-wider text-white block leading-none">APEX<span class="text-crimson">RALLY</span></span>
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-gray-400 font-semibold">Motorsport & Tuning</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menyu -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                    <a href="#services" class="hover:text-crimson transition-colors">Xizmatlar</a>
+                    <a href="#configurator" class="hover:text-crimson transition-colors">Stage Konfigurator</a>
+                    <a href="#builds" class="hover:text-crimson transition-colors">Ralli Loyihalar</a>
+                    <a href="#booking" class="hover:text-crimson transition-colors">Aloqa</a>
+                </nav>
+
+                <!-- CTA Tugma -->
+                <div class="flex items-center gap-3">
+                    <a href="#booking" class="btn-crimson px-5 py-2.5 rounded-lg font-racing text-xs sm:text-sm font-bold uppercase tracking-wider text-white">
+                        Konsultatsiya
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden border-b border-white/5">
+        <!-- Orqa fon yorug'lik effektlari -->
+        <div class="absolute top-1/4 -left-32 w-96 h-96 bg-crimson/20 rounded-full blur-[130px] pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-amberGlow/10 rounded-full blur-[150px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Chap ustun: Matn va Tugmalar -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-crimson/10 border border-crimson/30 text-crimson text-xs font-racing font-bold tracking-widest uppercase">
+                        <span class="w-2 h-2 rounded-full bg-crimson animate-ping"></span>
+                        WRC & Street Performance Studio
+                    </div>
+
+                    <h1 class="font-racing text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.1] tracking-tight">
+                        CHEGARADAN TASHQARI <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-crimson via-red-500 to-amberGlow">
+                            KUCH VA TEZLIK
+                        </span>
+                    </h1>
+
+                    <p class="text-gray-400 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Avtomobilingizni haqiqiy ralli va trek yirtqichiga aylantiramiz. Individual <strong class="text-white">ECU Chip-Tuning</strong>, sport podveska, titan exhaust va professional xavfsizlik karkaslari o'rnatish xizmati.
+                    </p>
+
+                    <!-- Asosiy Tugmalar -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#configurator" class="btn-crimson px-7 py-4 rounded-xl font-racing font-bold text-sm uppercase tracking-wider text-white flex items-center gap-2">
+                            <span>Stage Tanlash</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </a>
+                        <a href="#builds" class="px-7 py-4 rounded-xl bg-steel/80 hover:bg-steel border border-white/10 font-racing font-bold text-sm uppercase tracking-wider text-gray-200 transition-all">
+                            Loyihalarni Ko'rish
+                        </a>
+                    </div>
+
+                    <!-- Tezkor Statistika -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
+                        <div>
+                            <div class="font-racing text-2xl sm:text-3xl font-black text-white">+45%</div>
+                            <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Ot Kuchi O'sishi</div>
+                        </div>
+                        <div>
+                            <div class="font-racing text-2xl sm:text-3xl font-black text-amberGlow">180+</div>
+                            <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Tayyor Bolsidlar</div>
+                        </div>
+                        <div>
+                            <div class="font-racing text-2xl sm:text-3xl font-black text-crimson">4x4</div>
+                            <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Dyno Stend Nazorati</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- O'ng ustun: Interaktiv Telemetriya & Turbo Simulyator Paneli -->
+                <div class="lg:col-span-5">
+                    <div class="glass-card rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+                            <div>
+                                <span class="text-xs font-racing text-gray-400 uppercase tracking-widest">Live Telemetry</span>
+                                <h3 class="font-racing text-lg font-bold text-white">TURBO BOOST & RPM</h3>
+                            </div>
+                            <span id="telemetry-mode-badge" class="px-3 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-racing text-xs font-bold">
+                                LAUNCH READY
+                            </span>
+                        </div>
+
+                        <!-- SVG Spidometr / Taxometr -->
+                        <div class="flex flex-col items-center justify-center my-2">
+                            <svg class="w-60 h-40 overflow-visible" viewBox="0 0 240 150">
+                                <!-- Orqa yoy -->
+                                <path d="M 30 120 A 90 90 0 0 1 210 120" fill="none" stroke="#1F2433" stroke-width="16" stroke-linecap="round"/>
+                                <!-- Faol qizil-sariq yoy -->
+                                <path id="gauge-arc" d="M 30 120 A 90 90 0 0 1 210 120" fill="none" stroke="url(#boostGrad)" stroke-width="16" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="180"/>
+                                <defs>
+                                    <linearGradient id="boostGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#FFB800"/>
+                                        <stop offset="100%" stop-color="#FF2A4B"/>
+                                    </linearGradient>
+                                </defs>
+                                <!-- Strelka -->
+                                <g id="gauge-needle" class="gauge-needle" style="transform: rotate(-45deg);">
+                                    <polygon points="117,120 120,42 123,120" fill="#FF2A4B"/>
+                                    <circle cx="120" cy="120" r="10" fill="#11131C" stroke="#FF2A4B" stroke-width="3"/>
+                                </g>
+                                <!-- Markaziy ko'rsatkich -->
+                                <text id="boost-readout" x="120" y="102" text-anchor="middle" fill="#FFFFFF" class="font-racing font-black text-2xl">1.2 BAR</text>
+                                <text id="rpm-readout" x="120" y="142" text-anchor="middle" fill="#9CA3AF" class="font-racing text-xs tracking-widest">4,200 RPM</text>
+                            </svg>
+                        </div>
+
+                        <!-- Gaz berish (Rev Engine) interaktiv tugmasi -->
+                        <div class="mt-4 space-y-3">
+                            <button id="rev-btn" onmousedown="revEngine(true)" onmouseup="revEngine(false)" onmouseleave="revEngine(false)" ontouchstart="revEngine(true)" ontouchend="revEngine(false)"
+                                class="w-full py-3.5 rounded-xl bg-gradient-to-r from-steel to-asphalt hover:from-crimson/20 hover:to-amberGlow/20 border border-crimson/50 font-racing font-bold text-sm uppercase tracking-wider text-white active:scale-[0.98] transition-all select-none cursor-pointer flex items-center justify-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-crimson"></span>
+                                GAZNI BOSIB SINAB KO'RING (HOLD)
+                            </button>
+                            <p class="text-[11px] text-center text-gray-500">Tugmani bosib turing — Twin-Scroll Turbo bosimi va RPM oshishini kuzating</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- XIZMATLAR BO'LIMI (SERVICES) -->
+    <section id="services" class="py-20 lg:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-crimson font-racing text-xs font-bold uppercase tracking-[0.25em]">Texnik Imkoniyatlar</span>
+                <h2 class="font-racing text-3xl sm:text-4xl font-black text-white mt-2">PROFESSIONAL TYUNING YO'NALISHLARI</h2>
+                <p class="text-gray-400 mt-3 text-sm sm:text-base">Har bir avtomobil uchun individual muhandislik yondashuvi va sertifikatlangan sport ehtiyot qismlari.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Karta 1 -->
+                <div class="glass-card rounded-2xl p-6 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-crimson/15 border border-crimson/30 flex items-center justify-center text-crimson mb-5 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-racing text-lg font-bold text-white mb-2">Dvigatel & ECU Tuning</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Stage 1, 2, 3 dasturlash, kovanniy porshenlar, kuchaytirilgan turbinalar va Anti-Lag tizimini sozlash.</p>
+                </div>
+
+                <!-- Karta 2 -->
+                <div class="glass-card rounded-2xl p-6 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-amberGlow/15 border border-amberGlow/30 flex items-center justify-center text-amberGlow mb-5 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-racing text-lg font-bold text-white mb-2">Ralli Podveska & Shassi</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Gravel va asfalt uchun sozlanuvchi Coilover amortizatorlar, differensial blokirovka va shassi kuchaytirish.</p>
+                </div>
+
+                <!-- Karta 3 -->
+                <div class="glass-card rounded-2xl p-6 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-crimson/15 border border-crimson/30 flex items-center justify-center text-crimson mb-5 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-racing text-lg font-bold text-white mb-2">Karbon Aerodinamika</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Yengil karbon kapotlar, kengaytirilgan arkalar (Widebody), GT antikrilo va pastga bosim (Downforce) paketlari.</p>
+                </div>
+
+                <!-- Karta 4 -->
+                <div class="glass-card rounded-2xl p-6 transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-xl bg-amberGlow/15 border border-amberGlow/30 flex items-center justify-center text-amberGlow mb-5 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-racing text-lg font-bold text-white mb-2">Titan Exhaust & Tormoz</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Downpipe, sport katalizatorlar, 6-porshenli keramik tormoz tizimlari va FIA standartidagi xavfsizlik karkasi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERAKTIV STAGE KONFIGURATORI -->
+    <section id="configurator" class="py-20 bg-asphalt/80 border-y border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-amberGlow font-racing text-xs font-bold uppercase tracking-[0.25em]">Quvvat Paketlari</span>
+                    <h2 class="font-racing text-3xl sm:text-4xl font-black text-white mt-2">INTERAKTIV STAGE KONFIGURATOR</h2>
+                </div>
+                
+                <!-- Stage Tanlash Tugmalari -->
+                <div class="inline-flex p-1.5 rounded-xl bg-carbon border border-white/10">
+                    <button onclick="selectStage('stage1')" id="btn-stage1" class="stage-tab px-5 py-2.5 rounded-lg font-racing text-xs sm:text-sm font-bold uppercase transition-all bg-crimson text-white shadow-lg">
+                        Stage 1 (Street)
+                    </button>
+                    <button onclick="selectStage('stage2')" id="btn-stage2" class="stage-tab px-5 py-2.5 rounded-lg font-racing text-xs sm:text-sm font-bold uppercase transition-all text-gray-400 hover:text-white">
+                        Stage 2 (Track)
+                    </button>
+                    <button onclick="selectStage('stage3')" id="btn-stage3" class="stage-tab px-5 py-2.5 rounded-lg font-racing text-xs sm:text-sm font-bold uppercase transition-all text-gray-400 hover:text-white">
+                        Stage 3 (Pro Rally)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Konfigurator Natijalar Paneli -->
+            <div class="glass-card rounded-3xl p-6 sm:p-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    
+                    <!-- Chap taraf: Dinamik ko'rsatkichlar -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div>
+                            <span id="stage-badge" class="inline-block px-3 py-1 rounded bg-crimson/20 text-crimson font-racing text-xs font-bold uppercase mb-2">
+                                KUNDALIK VA SPORT HAYDASH UCHUN
+                            </span>
+                            <h3 id="stage-title" class="font-racing text-2xl sm:text-3xl font-black text-white">STAGE 1 — ECU REMAPPING</h3>
+                            <p id="stage-desc" class="text-gray-400 text-sm mt-2 leading-relaxed">
+                                Dvigatelning zavod resurslariga zarar yetkazmagan holda yonilg'i xaritalari va turbina bosimini optimal dasturlash.
+                            </p>
+                        </div>
+
+                        <!-- Progress Barlar -->
+                        <div class="space-y-5 pt-2">
+                            <!-- Ot kuchi -->
+                            <div>
+                                <div class="flex justify-between font-racing text-sm mb-1.5">
+                                    <span class="text-gray-300">QUVVAT (HORSEPOWER)</span>
+                                    <span id="stat-hp" class="text-crimson font-bold">340 HP (+60 HP)</span>
+                                </div>
+                                <div class="w-full h-3 bg-carbon rounded-full overflow-hidden border border-white/5">
+                                    <div id="bar-hp" class="h-full bg-gradient-to-r from-amberGlow to-crimson rounded-full transition-all duration-500" style="width: 55%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Moment (Torque) -->
+                            <div>
+                                <div class="flex justify-between font-racing text-sm mb-1.5">
+                                    <span class="text-gray-300">AYLANISH MOMENTI (TORQUE)</span>
+                                    <span id="stat-nm" class="text-amberGlow font-bold">480 Nm (+95 Nm)</span>
+                                </div>
+                                <div class="w-full h-3 bg-carbon rounded-full overflow-hidden border border-white/5">
+                                    <div id="bar-nm" class="h-full bg-gradient-to-r from-amberGlow to-crimson rounded-full transition-all duration-500" style="width: 60%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- 0-100 Tezlanish -->
+                            <div>
+                                <div class="flex justify-between font-racing text-sm mb-1.5">
+                                    <span class="text-gray-300">0 — 100 KM/SOAT TEZLANISH</span>
+                                    <span id="stat-accel" class="text-white font-bold">4.6 soniya</span>
+                                </div>
+                                <div class="w-full h-3 bg-carbon rounded-full overflow-hidden border border-white/5">
+                                    <div id="bar-accel" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 65%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- O'ng taraf: Paket tarkibi -->
+                    <div class="lg:col-span-6 bg-carbon/90 rounded-2xl p-6 sm:p-8 border border-white/10">
+                        <h4 class="font-racing text-sm uppercase tracking-wider text-gray-400 mb-4">Paketga Kiritilgan Texnik O'zgarishlar:</h4>
+                        <ul id="stage-features" class="space-y-3 text-sm text-gray-200 mb-8">
+                            <!-- JS orqali yangilanadi -->
+                        </ul>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-white/10">
+                            <div>
+                                <span class="text-xs text-gray-400 block">Taxminiy loyiha qiymati:</span>
+                                <span id="stage-price" class="font-racing text-2xl font-black text-white">$850 dan boshlab</span>
+                            </div>
+                            <a href="#booking" onclick="presetBookingStage()" class="btn-crimson px-6 py-3 rounded-xl font-racing text-xs font-bold uppercase tracking-wider text-white text-center">
+                                Ushbu Paketni Buyurtma Qilish
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RALLI LOYIHALAR (FEATURED RALLY BUILDS) -->
+    <section id="builds" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-14 gap-4">
+                <div>
+                    <span class="text-crimson font-racing text-xs font-bold uppercase tracking-[0.25em]">Bizning Portfolio</span>
+                    <h2 class="font-racing text-3xl sm:text-4xl font-black text-white mt-2">TAYYORLANGAN RALLI BOLIDLAR</h2>
+                </div>
+                <p class="text-gray-400 text-sm max-w-md">Dyno-stendda sinovdan o'tgan va real musobaqalarda qatnashayotgan maxsus loyihalarimiz.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Bolid 1 -->
+                <div class="glass-card rounded-2xl overflow-hidden group flex flex-col">
+                    <div class="relative h-56 bg-steel overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/12141D/FF2A4B?text=SUBARU+WRX+STI+RALLY'"
+                             alt="Subaru WRX STI Rally" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 px-3 py-1 rounded bg-crimson text-white font-racing text-[11px] font-bold">
+                            STAGE 3 PRO RALLY
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-racing text-xl font-bold text-white">SUBARU WRX STI "GRAVEL SPEC"</h3>
+                            <p class="text-gray-400 text-sm mt-2">To'liq kovanniy EJ25 dvigatel, Garrett G30-770 turbina, Ohlins Gravel podveska va FIA xavfsizlik karkasi.</p>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 pt-5 mt-5 border-t border-white/10 text-center">
+                            <div>
+                                <span class="font-racing text-base font-bold text-white block">540 HP</span>
+                                <span class="text-[10px] text-gray-500 uppercase">Quvvat</span>
+                            </div>
+                            <div>
+                                <span class="font-racing text-base font-bold text-amberGlow block">680 Nm</span>
+                                <span class="text-[10px] text-gray-500 uppercase">Moment</span>
+                            </div>
+                            <div>
+                                <span class="font-racing text-base font-bold text-crimson block">3.4 s</span>
+                                <span class="text-[10px] text-gray-500 uppercase">0-100 km/s</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bolid 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden group flex flex-col">
+                    <div class="relative h-56 bg-steel overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/12141D/FFB800?text=MITSUBISHI+EVO+IX'"
+                             alt="Mitsubishi Lancer Evo IX" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 px-3 py-1 rounded bg-amberGlow text-carbon font-racing text-[11px] font-bold">
+                            STAGE 2+ TRACK
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-racing text-xl font-bold text-white">MITSUBISHI EVO IX RS</h3>
+                            <p class="text-gray-400 text-sm mt-2">4G63T kuchaytirilgan blok, Titan Akrapovic exhaust, Brembo 6-porshenli tormozlar va karbon splitter.</p>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 pt-5 mt-5 border-t border-white/10 text-center">
+                            <div>
+                                <span class="font-racing text-base font-bold text-white block">465 HP</span>
+                                <span class="text-[10px] text-gray-500 uppercase">Quvvat</span>
+                            </div>
+                            <div>
+                                <span class="font-racing text-base font-bold text-amberGlow block">590 Nm</span>
+                                <span class="text-[10px] text-gray-500 uppercase">Moment</span>
+                            </div>
+                            <div>
+                                <span class="font-racing text-base font-bold text-crimson block">3.7 s</span>
+                                <span class="text-[10px] text-gray-500 uppercase">0-100 km/s</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bolid 3 -->
+                <div class="glass-card rounded-2xl overflow-hidden group flex flex-col">
+                    <div class="relative h-56 bg-steel overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/12141D/FF2A4B?text=AUDI+RS3+QUATTRO'"
+                             alt="Audi RS3 Quattro" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 px-3 py-1 rounded bg-crimson text-white font-racing text-[11px] font-bold">
+                            STAGE 2 STREET/STRIP
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-racing text-xl font-bold text-white">AUDI RS3 2.5 TFSI QUATTRO</h3>
+                            <p class="text-gray-400 text-sm mt-2">Eventuri karbon havo kiritish tizimi, Wagner intercooler, TCU uzatmalar qutisi dasturi va KW V3 podveska.</p>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 pt-5 mt-5 border-t border-white/10 text-center">
+                            <div>
+                                <span class="font-racing text-base font-bold text-white block">510 HP</span>
+                                <span class="text-[10px] text-gray-500 uppercase">Quvvat</span>
+                            </div>
+                            <div>
+                                <span class="font-racing text-base font-bold text-amberGlow block">650 Nm</span>
+                                <span class="text-[10px] text-gray-500 uppercase">Moment</span>
+                            </div>
+                            <div>
+                                <span class="font-racing text-base font-bold text-crimson block">3.3 s</span>
+                                <span class="text-[10px] text-gray-500 uppercase">0-100 km/s</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BUYURTMA VA KONSULTATSIYA FORMASI -->
+    <section id="booking" class="py-20 bg-asphalt border-t border-white/10 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 border border-crimson/30">
+                <div class="text-center mb-8">
+                    <span class="text-crimson font-racing text-xs font-bold uppercase tracking-[0.25em]">Loyihani Boshlash</span>
+                    <h2 class="font-racing text-3xl sm:text-4xl font-black text-white mt-2">DYNO VA TYUNINGGA YOZILISH</h2>
+                    <p class="text-gray-400 text-sm mt-2">Avtomobilingiz ma'lumotlarini qoldiring — bosh muhandisimiz siz bilan bog'lanib, individual hisob-kitob taqdim etadi.</p>
+                </div>
+
+                <form id="tuning-form" onsubmit="handleFormSubmit(event)" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-racing uppercase tracking-wider text-gray-400 mb-2">Ismingiz</label>
+                            <input type="text" required placeholder="Masalan: Sardor" 
+                                   class="w-full px-4 py-3.5 rounded-xl bg-carbon border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-crimson transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-racing uppercase tracking-wider text-gray-400 mb-2">Telefon Raqamingiz</label>
+                            <input type="tel" required placeholder="+998 90 123 45 67" 
+                                   class="w-full px-4 py-3.5 rounded-xl bg-carbon border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-crimson transition-colors">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-racing uppercase tracking-wider text-gray-400 mb-2">Avtomobil Modeli va Yili</label>
+                            <input type="text" required placeholder="Masalan: BMW M340i / Subaru WRX" 
+                                   class="w-full px-4 py-3.5 rounded-xl bg-carbon border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-crimson transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-racing uppercase tracking-wider text-gray-400 mb-2">Tanlangan Paket</label>
+                            <select id="form-stage-select" class="w-full px-4 py-3.5 rounded-xl bg-carbon border border-white/10 text-white focus:outline-none focus:border-crimson transition-colors">
+                                <option value="Stage 1 (Street)">Stage 1 — Chip Tuning & Diagnostika</option>
+                                <option value="Stage 2 (Track)">Stage 2 — Downpipe, Intercooler & TCU</option>
+                                <option value="Stage 3 (Pro Rally)">Stage 3 — Pro Rally & Turbo Upgrade</option>
+                                <option value="Podveska & Exhaust">Maxsus Podveska / Titan Exhaust</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-racing uppercase tracking-wider text-gray-400 mb-2">Qo'shimcha Istaklar (Ixtiyoriy)</label>
+                        <textarea rows="3" placeholder="Qanday natija kutmoqdasiz? (Ko'cha uchun, drift, ralli yoki trek)" 
+                                  class="w-full px-4 py-3.5 rounded-xl bg-carbon border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-crimson transition-colors"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full btn-crimson py-4 rounded-xl font-racing font-bold text-sm uppercase tracking-widest text-white cursor-pointer">
+                        Arizani Yuborish
+                    </button>
+                </form>
+
+                <!-- Muvaffaqiyat xabari (Alert o'rniga) -->
+                <div id="form-success" class="hidden mt-6 p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/40 text-center">
+                    <div class="font-racing text-lg font-bold text-emerald-400">SO'ROVINGIZ QABUL QILINDI!</div>
+                    <p class="text-sm text-gray-300 mt-1">Muhandislarimiz 15 daqiqa ichida siz bilan bog'lanib, Dyno-stend vaqtini belgilashadi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-carbon border-t border-white/10 py-10 text-sm text-gray-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="font-racing font-bold text-white tracking-wider">
+                APEX<span class="text-crimson">RALLY</span> &copy; 2026
+            </div>
+            <div>Toshkent sh., Avtosport va Tyuning Poligoni</div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-white transition-colors">Instagram</a>
+                <a href="#" class="hover:text-white transition-colors">Telegram</a>
+                <a href="#" class="hover:text-white transition-colors">YouTube</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT INTERAKTIVLIK -->
+    <script>
+        // 1. Stage Konfigurator Ma'lumotlari
+        const stageData = {
+            stage1: {
+                badge: "KUNDALIK VA SPORT HAYDASH UCHUN",
+                title: "STAGE 1 — ECU & TCU REMAPPING",
+                desc: "Dvigatelning zavod resurslariga zarar yetkazmagan holda yonilg'i xaritalari va turbina bosimini optimal dasturlash.",
+                hp: "340 HP (+60 HP)",
+                hpPercent: "55%",
+                nm: "480 Nm (+95 Nm)",
+                nmPercent: "60%",
+                accel: "4.6 soniya (-0.7s)",
+                accelPercent: "65%",
+                price: "$850 dan boshlab",
+                features: [
+                    "Individual Dyno-stend ECU dasturlash",
+                    "Tezlik cheklovchisini (V-Max) olib tashlash",
+                    "Gaz pedaliga tezkor javob (Throttle Response)",
+                    "To'liq kompyuter diagnostikasi va log yozish"
+                ]
+            },
+            stage2: {
+                badge: "TREK VA YUQORI DINAMIKA UCHUN",
+                title: "STAGE 2 — INTAKE, EXHAUST & INTERCOOLER",
+                desc: "Havo kirish va chiqish tizimlarini kengaytirish orqali turbinaning maksimal samaradorligiga erishish paketi.",
+                hp: "420 HP (+140 HP)",
+                hpPercent: "78%",
+                nm: "585 Nm (+200 Nm)",
+                nmPercent: "80%",
+                accel: "3.9 soniya (-1.4s)",
+                accelPercent: "82%",
+                price: "$2,400 dan boshlab",
+                features: [
+                    "Sport Downpipe va yuqori o'tkazuvchanlikka ega Exhaust",
+                    "Kattalashtirilgan alyuminiy Front-Mount Intercooler",
+                    "Cold Air Intake (sovuq havo kiritish tizimi)",
+                    "Stage 2 ECU + Uzatmalar qutisi (TCU) sport dasturi"
+                ]
+            },
+            stage3: {
+                badge: "PROFESSIONAL RALLI VA MUSOBAQALAR UCHUN",
+                title: "STAGE 3 — PRO RALLY & BIG TURBO BUILD",
+                desc: "Gravel va asfalt ralli trassalari uchun to'liq qayta yig'ilgan dvigatel, gibrid turbina va sport shassi kompleksi.",
+                hp: "560+ HP (+280 HP)",
+                hpPercent: "96%",
+                nm: "710 Nm (+325 Nm)",
+                nmPercent: "95%",
+                accel: "3.2 soniya (-2.1s)",
+                accelPercent: "96%",
+                price: "$6,900 dan boshlab",
+                features: [
+                    "Kovanniy porshenlar, shatunlar va kuchaytirilgan klapanlar",
+                    "Garrett Twin-Scroll Big Turbo + Anti-Lag tizimi",
+                    "Sozlanuvchi Rally Coilover podveska va keramika tormozlar",
+                    "FIA standartidagi xavfsizlik karkasi va telemetriya ekrani"
+                ]
+            }
+        };
+
+        let currentSelectedStage = 'Stage 1 (Street)';
+
+        function selectStage(stageKey) {
+            const data = stageData[stageKey];
+            if (!data) return;
+
+            // Tugmalar stilini yangilash
+            document.querySelectorAll('.stage-tab').forEach(btn => {
+                btn.classList.remove('bg-crimson', 'text-white', 'shadow-lg');
+                btn.classList.add('text-gray-400');
+            });
+            const activeBtn = document.getElementById('btn-' + stageKey);
+            activeBtn.classList.add('bg-crimson', 'text-white', 'shadow-lg');
+            activeBtn.classList.remove('text-gray-400');
+
+            // Matnlarni yangilash
+            document.getElementById('stage-badge').textContent = data.badge;
+            document.getElementById('stage-title').textContent = data.title;
+            document.getElementById('stage-desc').textContent = data.desc;
+            document.getElementById('stat-hp').textContent = data.hp;
+            document.getElementById('stat-nm').textContent = data.nm;
+            document.getElementById('stat-accel').textContent = data.accel;
+            document.getElementById('stage-price').textContent = data.price;
+
+            // Progress barlarni animatsiya bilan o'zgartirish
+            document.getElementById('bar-hp').style.width = data.hpPercent;
+            document.getElementById('bar-nm').style.width = data.nmPercent;
+            document.getElementById('bar-accel').style.width = data.accelPercent;
+
+            // Ro'yxatni yangilash
+            const featuresList = document.getElementById('stage-features');
+            featuresList.innerHTML = data.features.map(item => `
+                <li class="flex items-start gap-3">
+                    <span class="w-5 h-5 rounded-full bg-crimson/20 text-crimson flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+                    <span>${item}</span>
+                </li>
+            `).join('');
+
+            // Form uchun saqlash
+            if (stageKey === 'stage1') currentSelectedStage = 'Stage 1 (Street)';
+            if (stageKey === 'stage2') currentSelectedStage = 'Stage 2 (Track)';
+            if (stageKey === 'stage3') currentSelectedStage = 'Stage 3 (Pro Rally)';
+        }
+
+        function presetBookingStage() {
+            const selectEl = document.getElementById('form-stage-select');
+            if (selectEl) {
+                selectEl.value = currentSelectedStage;
+            }
+        }
+
+        // 2. Hero Taxometr va Turbo Boost Simulyatori
+        let revInterval = null;
+        let currentRpm = 1200;
+
+        function updateGaugeUI(rpm) {
+            const minRpm = 1000;
+            const maxRpm = 8500;
+            const ratio = Math.min(Math.max((rpm - minRpm) / (maxRpm - minRpm), 0), 1);
+
+            // Strelka burchagi (-80 deg dan +80 deg gacha)
+            const angle = -80 + (ratio * 160);
+            const needle = document.getElementById('gauge-needle');
+            if (needle) needle.style.transform = `rotate(${angle}deg)`;
+
+            // Yoy uzunligi (283 dan 30 gacha)
+            const arc = document.getElementById('gauge-arc');
+            if (arc) arc.style.strokeDashoffset = 283 - (ratio * 250);
+
+            // Matn ko'rsatkichlari
+            const boostBar = (0.4 + ratio * 2.1).toFixed(1);
+            document.getElementById('boost-readout').textContent = `${boostBar} BAR`;
+            document.getElementById('rpm-readout').textContent = `${Math.round(rpm).toLocaleString()} RPM`;
+
+            const badge = document.getElementById('telemetry-mode-badge');
+            if (rpm > 6800) {
+                badge.textContent = "ANTI-LAG ACTIVE!";
+                badge.className = "px-3 py-1 rounded-md bg-crimson/20 border border-crimson text-crimson font-racing text-xs font-bold animate-pulse";
+            } else {
+                badge.textContent = "BOOST OPTIMAL";
+                badge.className = "px-3 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-racing text-xs font-bold";
+            }
+        }
+
+        function revEngine(isRevving) {
+            clearInterval(revInterval);
+            if (isRevving) {
+                revInterval = setInterval(() => {
+                    if (currentRpm < 8200) {
+                        currentRpm += 380;
+                    } else {
+                        // Redline tebranishi
+                        currentRpm = 7950 + Math.random() * 450;
+                    }
+                    updateGaugeUI(currentRpm);
+                }, 40);
+            } else {
+                revInterval = setInterval(() => {
+                    if (currentRpm > 1200) {
+                        currentRpm -= 260;
+                        if (currentRpm < 1200) currentRpm = 1200;
+                        updateGaugeUI(currentRpm);
+                    } else {
+                        clearInterval(revInterval);
+                    }
+                }, 40);
+            }
+        }
+
+        // 3. Forma yuborish
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const form = document.getElementById('tuning-form');
+            const successBox = document.getElementById('form-success');
+            form.reset();
+            successBox.classList.remove('hidden');
+            setTimeout(() => {
+                successBox.classList.add('hidden');
+            }, 6000);
+        }
+
+        // Sahifa yuklanganda Stage 1 ni ishga tushirish
+        window.onload = function() {
+            selectStage('stage1');
+            updateGaugeUI(1400);
+        };
+    </script>
+</body>
+</html>
